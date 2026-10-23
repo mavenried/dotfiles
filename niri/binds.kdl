@@ -1,5 +1,5 @@
 binds {
-    Mod+Ctrl+Z {
+    Mod+Shift+Z {
         spawn-sh "/mnt/DATA/scripts/get-lyrics"
     }
     Mod+K {
