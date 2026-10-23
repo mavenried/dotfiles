@@ -1,29 +1,37 @@
 [[language]]
 name = "html"
 formatter = { command = 'prettier', args = ["--parser", "html"] }
+auto-format = false
 
 [[language]]
 name = "json"
 formatter = { command = 'prettier', args = ["--parser", "json"] }
+auto-format = false
 
 [[language]]
 name = "css"
 formatter = { command = 'prettier', args = ["--parser", "css"] }
+auto-format = false
 
 [[language]]
 name = "javascript"
 formatter = { command = 'prettier', args = ["--parser", "typescript"] }
-auto-format = true
+auto-format = false
 
 [[language]]
 name = "typescript"
 formatter = { command = 'prettier', args = ["--parser", "typescript"] }
-auto-format = true
+auto-format = false
 
 [[language]]
 name = "markdown"
 formatter = { command = 'prettier', args = ["--parser", "markdown"] }
-auto-format = true
+auto-format = false
+
+[[language]]
+name = "java"
+formatter = { command = "google-java-format", args = ["-"] }
+auto-format = false
 
 [language-server.arduino-lsp]
 command = "arduino-language-server"

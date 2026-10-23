@@ -2,7 +2,7 @@
     folders_first: true,
     icon_sizes: (
         list: 100,
-        grid: 150,
+        grid: 350,
     ),
     show_hidden: true,
     single_click: false,

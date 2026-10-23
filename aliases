@@ -53,20 +53,26 @@ function index() {
 }
 
 function config() {
-  $EDITOR "/mnt/DATA/.config/$1"
+  $EDITOR "/mnt/DATA/config/$1"
 }
 
-function clean() {
-  files=$(fd target $PROJECT_PATH_RUST -t d -u)
-  if [[ "$files" == "" ]]; then
-    printf "\x1b[31mNothing to clean.\x1b[0m\n"
+function clean-old() {
+  local target_dir=$PROJECT_HOME
+
+  local build_dirs='^(target|node_modules|build|dist|obj|\.next|\.nuxt|\.svelte-kit|\.astro|\.output|\.turbo|\.gradle|cmake-build-debug|cmake-build-release|__pycache__|\.pytest_cache|\.venv|venv|\.tox|\.build)$'
+
+  files=$(fd -t d -H -E '.git' "$build_dirs" "$target_dir")
+
+  if [[ -z "$files" ]]; then
+    printf "\x1b[31mNothing to clean in %s.\x1b[0m\n" "$target_dir"
   else
     printf "\x1b[33mFound the following directories:\n\x1b[31m%s\n\x1b[0m" "$files"
+    
     if gum confirm --default=false "Do you want to delete these directories?"; then
-      gum spin --title="Removing..." -- fd target $PROJECT_PATH_RUST -t d -u --exec rm -fr {}
+      gum spin --title="Removing build artifacts..." -- bash -c 'echo "$1" | xargs rm -rf' -- "$files"
+      printf "\x1b[32mSuccessfully cleaned.\x1b[0m\n"
     fi
   fi
-
 }
 
 function open() {
@@ -110,3 +116,6 @@ alias edit=$EDITOR
 alias cat=bat
 alias clone="git clone --depth=1"
 alias nvim=hx
+alias rm=/mnt/DATA/scripts/rm-replacement
+alias sqlconn="sqlplus system/hello@localhost:1521/FREEPDB1"
+alias foliate=com.github.johnfactotum.Foliate

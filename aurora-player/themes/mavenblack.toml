@@ -1,4 +1,3 @@
-# MavenBlack — pure black with mint accent
 bgd0 = "#000000"
 bgd1 = "#090909"
 bgd2 = "#111111"
@@ -9,3 +8,4 @@ txt2 = "#999999"
 acct = "#59cd90"
 srch = "#444444"
 btns = "#eeeeee"
+follow_art_colorway = true

@@ -1,5 +1,5 @@
 # BEGIN_KITTY_THEME
-# Ubuntu
+# Selenized White
 include current-theme.conf
 # END_KITTY_THEME
 font_size 15

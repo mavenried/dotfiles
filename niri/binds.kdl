@@ -1,4 +1,7 @@
 binds {
+    Mod+Ctrl+Z {
+        spawn-sh "/mnt/DATA/scripts/get-lyrics"
+    }
     Mod+K {
         spawn-sh "qs ipc call dashboard toggle"
     }
@@ -17,14 +20,17 @@ binds {
     Mod+Space hotkey-overlay-title="Run an Application" {
         spawn-sh "qs ipc call launcher open"
     }
-    Mod+V {
+    Mod+V hotkey-overlay-title="Clipboard History" {
+        spawn-sh "qs ipc call clipboard toggle"
+    }
+    Mod+Shift+V {
         toggle-window-floating
     }
     Mod+S {
         spawn "flatpak" "run" "org.spotify.Client"
     }
     Mod+Shift+S {
-        spawn "niri" "msg" "action" "spawn" "--" "aurora-player"
+        spawn "niri" "msg" "action" "spawn" "--" "aurora-player-gtk"
     }
     Mod+L hotkey-overlay-title="Lock the Screen" {
         spawn-sh "loginctl lock-session"
@@ -330,4 +336,3 @@ binds {
         spawn-sh "bluetoothctl disconnect 3E:99:E7:FA:11:97 "
     }
 }
-
