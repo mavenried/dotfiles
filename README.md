@@ -4,6 +4,8 @@
   These are my personal configuration files for various tools and applications.
 </p>
 
+> Find the shell at [mavencore-shell](https://github.com/mavenried/mavencore-shell) and the rust backend at [mavencore-rs](https://github.com/mavenried/mavencore-rs)
+
 ## Images
 
 ![SessionSelect](./Screenshots/session.png)
