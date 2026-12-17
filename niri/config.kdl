@@ -10,3 +10,10 @@ include "screenshot.kdl"
 include "startup.kdl"
 include "window-rules.kdl"
 include "outputs.kdl"
+
+recent-windows {
+	highlight {
+		corner-radius 5
+		padding 10
+	}
+}

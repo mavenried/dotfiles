@@ -48,16 +48,16 @@
   "buffer_font_weight": 300.0,
   "buffer_font_family": "JetBrainsMono Nerd Font",
   "icon_theme": {
-    "mode": "system",
-    "light": "Zed (Default)",
+    "mode": "light",
+    "light": "JetBrains New UI Icons (Dark)",
     "dark": "Zed (Default)"
   },
   "vim_mode": false,
   "ui_font_size": 18.0,
   "buffer_font_size": 20.0,
   "theme": {
-    "mode": "system",
+    "mode": "dark",
     "light": "Ayu Light",
-    "dark": "Ayu Dark"
+    "dark": "Black Rain (blur)"
   }
 }

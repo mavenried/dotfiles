@@ -1,26 +1,40 @@
 #! /bin/bash
 
-export EDITOR=hx
-
 source <(fzf --zsh)
 source <(zoxide init zsh --cmd cd)
 source <(starship init zsh)
 
 # Variables
-export PROJECT_PATH_PYTHON="/home/mavenried/Projects/python/"
-export PROJECT_PATH_RUST="/home/mavenried/Projects/rust"
-export PROJECT_PATH_SCRIPTS="/mnt/DATA/scripts"
+export SCRIPT_HOME="/mnt/DATA/scripts"
 export PROJECT_HOME="/mnt/DATA/Projects"
+export EDITOR=nvim
 
-#zsh opts
-setopt numericglobsort autocd extendedglob
+# Zsh Opts
+setopt numericglobsort
+setopt autocd
+setopt extendedglob
+setopt autopushd
+setopt sharehistory
+setopt histignorealldups
+setopt histignorespace
+setopt histreduceblanks
 
 eval "$(proj-cmd init zsh)"
 
-PATH=$PATH:"./bin:/home/mavenried/.local/bin:$PROJECT_PATH_SCRIPTS"
+# Path
+PATH=$PATH:"./bin:/home/mavenried/.local/bin:$SCRIPT_HOME"
+
+# Functions
 
 function mav() {
   macchina --theme mavencore -o host -o machine -o distribution -o uptime -o memory -o processor-load
+}
+function copy() {
+  cat $1 | wl-copy
+}
+
+function edit() {
+  $EDITOR $@
 }
 
 function bak() {
@@ -42,37 +56,14 @@ function bak() {
   done
 }
 
-function index() {
-  if [[ "$1" == "" ]]; then
-    dir=$(pwd)
-  else
-    dir=$1
-  fi
-  echo "Opening $dir/indexer.json in nvim..."
-  $EDITOR "$dir/indexer.json"
-}
-
 function config() {
-  $EDITOR "/mnt/DATA/config/$1"
-}
-
-function clean-old() {
-  local target_dir=$PROJECT_HOME
-
-  local build_dirs='^(target|node_modules|build|dist|obj|\.next|\.nuxt|\.svelte-kit|\.astro|\.output|\.turbo|\.gradle|cmake-build-debug|cmake-build-release|__pycache__|\.pytest_cache|\.venv|venv|\.tox|\.build)$'
-
-  files=$(fd -t d -H -E '.git' "$build_dirs" "$target_dir")
-
-  if [[ -z "$files" ]]; then
-    printf "\x1b[31mNothing to clean in %s.\x1b[0m\n" "$target_dir"
+  CONFIGURABLE=""
+  if [[ -z $1 ]]; then
+    CONFIGURABLE="$(command ls /mnt/DATA/config | fzf)"
   else
-    printf "\x1b[33mFound the following directories:\n\x1b[31m%s\n\x1b[0m" "$files"
-    
-    if gum confirm --default=false "Do you want to delete these directories?"; then
-      gum spin --title="Removing build artifacts..." -- bash -c 'echo "$1" | xargs rm -rf' -- "$files"
-      printf "\x1b[32mSuccessfully cleaned.\x1b[0m\n"
-    fi
+    CONFIGURABLE=$1
   fi
+  $EDITOR "/mnt/DATA/config/$CONFIGURABLE"
 }
 
 function open() {
@@ -86,36 +77,33 @@ function mkcd() {
   cd "$1" || return 1
 }
 
-# Call mav once
-mav
-
 # Plugin init
 source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+# esp-idf stuff
+idf-init() {
+  source /opt/esp-idf/export.sh
+}
+
 # Aliases
 alias pip="python3 -m pip install --break-system-packages"
 alias ls="eza -l"
-alias indexer="python3 $PROJECT_PATH_PYTHON/Indexer/main.py"
 alias lyrics="playerctl --format=\"{{title}} by {{artist}}\" metadata | lyrics.py"
 alias mkdate="mkcd $(date +%d%m%y)"
-
-alias gc="git commit"
-alias gacp="git add . && git commit && git push"
-alias install="yes|yay -S"
-alias uninstall="yay -R"
+alias d="dirs -v"
 alias update="yay -Syu --noconfirm"
-alias lsa="eza -la"
 alias q=exit
 alias icat="kitten icat"
-alias pls=sudo
 alias btop="btop --force-utf"
 alias bkp="rsync -aAXv --delete --info=progress2 /mnt/DATA/ /run/media/mavenried/MavenDATA/DATA-bkp"
 alias sl=ls
-alias edit=$EDITOR
 alias cat=bat
-alias clone="git clone --depth=1"
-alias nvim=hx
 alias rm=/mnt/DATA/scripts/rm-replacement
+alias cp="mv -v"
+alias mv="cp -v"
 alias sqlconn="sqlplus system/hello@localhost:1521/FREEPDB1"
 alias foliate=com.github.johnfactotum.Foliate
+
+# Call mav once
+mav

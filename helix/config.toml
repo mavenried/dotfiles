@@ -16,7 +16,6 @@ select = "underline"
 render = true
 
 [editor.inline-diagnostics]
-other-lines = "error"
 cursor-line = "hint"
 
 [keys.normal]

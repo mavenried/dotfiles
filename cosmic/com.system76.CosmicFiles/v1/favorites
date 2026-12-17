@@ -8,4 +8,9 @@
     Path("/home/mavenried/Games"),
     Path("/home/mavenried/Books"),
     Path("/home/mavenried/Projects"),
+    Network(
+        uri: "sftp://192.168.29.33/Users/user/Minecraft",
+        name: "Minecraft",
+        path: "/run/user/1000/gvfs/sftp:host=192.168.29.33/Users/user/Minecraft",
+    ),
 ]
