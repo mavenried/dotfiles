@@ -1,13 +1,10 @@
-
 "$schema" = 'https://starship.rs/config-schema.json'
 palette = "mavenblack"
 format = '$directory$character'
 right_format = "$git_branch$git_status"
 
-
 [shell]
 disabled = false
-
 
 [character]
 success_symbol = "[❯](red)[❯](purple)[❯](green)"
@@ -17,7 +14,7 @@ vimcmd_symbol = "[❯](green)[❯](red)[❯](purple)"
 [git_branch]
 format = '[$branch]($style) '
 style = 'bold blue'
-symbol = ''  # no default branch icon
+symbol = ''                   # no default branch icon
 
 [git_status]
 format = '[❮$all_status$ahead_behind❯]($style)'
@@ -48,7 +45,6 @@ red = '#ff1a67'
 green = '#00e756'
 blue = '#29adff'
 purple = '#a79ac0'
-
 
 [palettes.gruvbox]
 red = '#cc241d'
