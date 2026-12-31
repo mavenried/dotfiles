@@ -1,10 +1,13 @@
+
 "$schema" = 'https://starship.rs/config-schema.json'
 palette = "mavenblack"
 format = '$directory$character'
 right_format = "$git_branch$git_status"
 
+
 [shell]
 disabled = false
+
 
 [character]
 success_symbol = "[❯](red)[❯](purple)[❯](green)"
@@ -45,6 +48,7 @@ red = '#ff1a67'
 green = '#00e756'
 blue = '#29adff'
 purple = '#a79ac0'
+
 
 [palettes.gruvbox]
 red = '#cc241d'
