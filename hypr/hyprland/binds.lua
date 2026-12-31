@@ -9,10 +9,13 @@ hl.bind(mainMod .. " + SHIFT + Y", hl.dsp.exec_cmd("poweroff"))
 hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.fileManager))
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
+hl.bind(mainMod .. " + K", hl.dsp.exec_cmd("qs ipc call dashboard toggle"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd("/mnt/DATA/scripts/restart qs"))
+hl.bind(mainMod .. " + SHIFT + Z", hl.dsp.exec_cmd("/mnt/DATA/scripts/get-lyrics"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(programs.browser1))
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(programs.browser2))
+-- hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd(programs.browser2))
 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call lockscreen lock"))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call wallpaper reload"))
@@ -45,9 +48,9 @@ hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 
 -- Workspaces 1-10.
 for i = 1, 10 do
-    local key = i % 10
-    hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	local key = i % 10
+	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Special workspace
