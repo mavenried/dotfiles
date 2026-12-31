@@ -3,6 +3,7 @@
 source <(fzf --zsh)
 source <(zoxide init zsh --cmd cd)
 source <(starship init zsh)
+source <(proj-cmd init zsh)
 
 # Variables
 export SCRIPT_HOME="/mnt/DATA/scripts"
@@ -18,8 +19,6 @@ setopt sharehistory
 setopt histignorealldups
 setopt histignorespace
 setopt histreduceblanks
-
-eval "$(proj-cmd init zsh)"
 
 # Path
 PATH=$PATH:"./bin:/home/mavenried/.local/bin:$SCRIPT_HOME"
